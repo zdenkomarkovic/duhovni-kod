@@ -2,24 +2,27 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle, Facebook, Instagram } from 'lucide-react';
 import { useState } from 'react';
 
 const contactInfo = [
   {
     icon: <Phone className="w-6 h-6" />,
     title: "Телефон",
-    details: ["+381 63 8815544"]
+    details: ["+381 63 8815544"],
+    href: "tel:+381638815544"
   },
   {
     icon: <Mail className="w-6 h-6" />,
     title: "Email",
-    details: ["duhovni.kod@gmail.com"]
+    details: ["duhovni.kod@gmail.com"],
+    href: "mailto:duhovni.kod@gmail.com"
   },
   {
     icon: <MapPin className="w-6 h-6" />,
     title: "Адреса",
-    details: ["Јакшићева 19", "Крушевац, Србија"]
+    details: ["Јакшићева 19", "Крушевац, Србија"],
+    href: "https://maps.app.goo.gl/icP136FDaEpYtKc59"
   }
 ];
 
@@ -92,12 +95,47 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold mb-2">{info.title}</h3>
-                  {info.details.map((detail, i) => (
-                    <p key={i} className="text-gray-600">{detail}</p>
-                  ))}
+                  <a
+                    href={info.href}
+                    target={info.title === "Адреса" ? "_blank" : undefined}
+                    rel={info.title === "Адреса" ? "noopener noreferrer" : undefined}
+                    className="hover:text-blue-600 transition-colors"
+                  >
+                    {info.details.map((detail, i) => (
+                      <p key={i} className="text-gray-600 hover:text-blue-600">{detail}</p>
+                    ))}
+                  </a>
                 </div>
               </div>
             ))}
+
+            {/* Друштвене Мреже */}
+            <div className="flex items-start space-x-4">
+              <div className="flex items-center justify-center w-12 h-12 bg-blue-600 text-white rounded-full">
+                <Mail className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold mb-2">Пратите Нас</h3>
+                <div className="flex space-x-4 mt-2">
+                  <a
+                    href="https://www.facebook.com/duhovni.kod?locale=sr_RS"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-600 hover:text-blue-600 transition-colors"
+                  >
+                    <Facebook className="w-6 h-6" />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/duhovni_kod/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-600 hover:text-pink-600 transition-colors"
+                  >
+                    <Instagram className="w-6 h-6" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Контакт Форма */}

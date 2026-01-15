@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { client, projectId } from "@/lib/sanity";
 import Image from "@/node_modules/next/image";
-import { Facebook, Instagram, Youtube } from "lucide-react";
+import { Facebook, Instagram } from "lucide-react";
 
 interface Kategorija {
   _id: string;
@@ -155,15 +155,17 @@ export default function Footer() {
             </ul>
             <div className="flex space-x-4 justify-center mt-4">
               <a
-                href=""
+                href="https://www.facebook.com/duhovni.kod?locale=sr_RS"
                 target={"_blank"}
+                rel="noopener noreferrer"
                 className="hover:text-gray-400 transition-colors"
               >
                 <Facebook />
               </a>
               <a
-                href=""
+                href="https://www.instagram.com/duhovni_kod/"
                 target={"_blank"}
+                rel="noopener noreferrer"
                 className="hover:text-gray-400 transition-colors"
               >
                 <Instagram />

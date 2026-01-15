@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, Mail, Send, ArrowLeft, CheckCircle } from "lucide-react";
+import { Phone, Mail, Send, ArrowLeft, CheckCircle, Facebook, Instagram } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
 import Link from "next/link";
@@ -35,20 +35,20 @@ export default function KontaktPage() {
 
     const formData = new FormData(e.currentTarget);
     const data = {
-      ime: formData.get('ime'),
-      prezime: formData.get('prezime'),
-      email: formData.get('email'),
-      telefon: formData.get('telefon'),
-      message: formData.get('message')
+      ime: formData.get("ime"),
+      prezime: formData.get("prezime"),
+      email: formData.get("email"),
+      telefon: formData.get("telefon"),
+      message: formData.get("message"),
     };
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
+      const response = await fetch("/api/contact", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
       });
 
       const result = await response.json();
@@ -277,6 +277,36 @@ export default function KontaktPage() {
                     </CardContent>
                   </Card>
                 ))}
+
+                {/* Друштвене Мреже */}
+                <Card className="text-center hover:shadow-lg transition-shadow">
+                  <CardContent className="p-8">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 text-blue-600 rounded-full mb-4">
+                      <Mail className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-semibold mb-4 text-gray-900">
+                      Пратите Нас
+                    </h3>
+                    <div className="flex justify-center space-x-6 mt-4">
+                      <a
+                        href="https://www.facebook.com/duhovni.kod?locale=sr_RS"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center w-12 h-12 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+                      >
+                        <Facebook className="w-6 h-6" />
+                      </a>
+                      <a
+                        href="https://www.instagram.com/duhovni_kod/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 text-white rounded-full hover:opacity-90 transition-opacity"
+                      >
+                        <Instagram className="w-6 h-6" />
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
