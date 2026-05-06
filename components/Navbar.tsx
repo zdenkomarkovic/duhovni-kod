@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { client, projectId } from "@/lib/sanity";
-import logo from "../public/android-chrome-192x192.png";
+import logo from "../public/logo.jpg";
 import { Menu, X, Phone } from "lucide-react";
 import Link from "next/link";
 import Image from "@/node_modules/next/image";
@@ -76,6 +76,7 @@ export default function Navbar() {
               width={60}
               height={60}
               alt="туристичка агенција"
+              className="rounded-full"
             />
             <span className="text-2xl font-bold text-gray-900">
               Духовни kод

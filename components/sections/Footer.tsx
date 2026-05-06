@@ -1,6 +1,6 @@
 "use client";
 
-import logo from "../../public/android-chrome-192x192.png";
+import logo from "../../public/logo.jpg";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { client, projectId } from "@/lib/sanity";
@@ -96,7 +96,7 @@ export default function Footer() {
               width={120}
               height={100}
               alt="туристичка агенција"
-              className="mx-auto"
+              className="mx-auto rounded-full"
             />
           </div>
 
