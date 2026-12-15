@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image, { type ImageLoaderProps } from "next/image";
 import { client, projectId, urlFor } from "@/lib/sanity";
 
 interface HeroImage {
@@ -81,6 +81,16 @@ const HERO_SLIDER_QUERY = `*[_type == "heroSlider" && aktivan == true][0] {
   intervalRotacije
 }`;
 
+// Sanity CDN sam menja veličinu i format, pa slike ne idu kroz Vercel optimizaciju
+function sanityLoader({ src, width, quality }: ImageLoaderProps) {
+  const url = new URL(src);
+  url.searchParams.set("w", String(width));
+  url.searchParams.set("q", String(quality || 75));
+  url.searchParams.set("auto", "format");
+  url.searchParams.set("fit", "max");
+  return url.toString();
+}
+
 export default function HeroSection() {
   const [heroImages, setHeroImages] = useState<HeroImage[]>(defaultHeroImages);
   const [intervalDuration, setIntervalDuration] = useState(5000);
@@ -102,7 +112,7 @@ export default function HeroSection() {
         if (data && data.slike && data.slike.length > 0) {
           // Transform Sanity data to HeroImage format
           const transformedImages: HeroImage[] = data.slike.map((slide, index) => ({
-            src: urlFor(slide.slika).width(1920).quality(90).url(),
+            src: urlFor(slide.slika).url(),
             alt: "Hero slika",
             title: "Hero slika",
             objectPosition: slide.objectPosition,
@@ -157,7 +167,10 @@ export default function HeroSection() {
   return (
     <section id="home" className="relative h-screen overflow-hidden">
       {/* Slider Background */}
-      {heroImages.map((image, index) => (
+      {heroImages.map((image, index) => {
+        const isSanity = image.src.startsWith("https://cdn.sanity.io/");
+
+        return (
         <div
           key={index}
           className={`absolute inset-0 transition-opacity duration-1000 ${
@@ -169,15 +182,19 @@ export default function HeroSection() {
             alt={image.alt}
             title={image.title}
             fill
+            sizes="100vw"
+            loader={isSanity ? sanityLoader : undefined}
+            unoptimized={!isSanity}
             className="object-cover"
             style={{
               objectPosition: image.objectPosition || "center center",
             }}
             priority={index === 0}
-            quality={90}
+            quality={80}
           />
         </div>
-      ))}
+        );
+      })}
 
       <div className="absolute inset-0 bg-black/30" />
 

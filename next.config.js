@@ -7,6 +7,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
+    // Optimizovane slike (logo) se keširaju 31 dan umesto podrazumevanih 60s
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: 'https',
