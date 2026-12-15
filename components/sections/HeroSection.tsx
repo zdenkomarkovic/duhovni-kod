@@ -84,7 +84,8 @@ const HERO_SLIDER_QUERY = `*[_type == "heroSlider" && aktivan == true][0] {
 // Sanity CDN sam menja veličinu i format, pa slike ne idu kroz Vercel optimizaciju
 function sanityLoader({ src, width, quality }: ImageLoaderProps) {
   const url = new URL(src);
-  url.searchParams.set("w", String(width));
+  // Najviše 1920px: veće širine su nepotrebno teške za učitavanje
+  url.searchParams.set("w", String(Math.min(width, 1920)));
   url.searchParams.set("q", String(quality || 75));
   url.searchParams.set("auto", "format");
   url.searchParams.set("fit", "max");
@@ -96,6 +97,13 @@ export default function HeroSection() {
   const [intervalDuration, setIntervalDuration] = useState(5000);
   const [loading, setLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
+  const [seenImages, setSeenImages] = useState<number[]>([0]);
+
+  useEffect(() => {
+    setSeenImages((prev) =>
+      prev.includes(currentImage) ? prev : [...prev, currentImage]
+    );
+  }, [currentImage]);
 
   // Fetch hero slider data from Sanity
   useEffect(() => {
@@ -169,6 +177,11 @@ export default function HeroSection() {
       {/* Slider Background */}
       {heroImages.map((image, index) => {
         const isSanity = image.src.startsWith("https://cdn.sanity.io/");
+        // Učitavaju se samo prikazani slajdovi i sledeći, ne svi odjednom
+        const shouldLoad =
+          seenImages.includes(index) ||
+          index === currentImage ||
+          index === (currentImage + 1) % heroImages.length;
 
         return (
         <div
@@ -177,21 +190,23 @@ export default function HeroSection() {
             index === currentImage ? "opacity-100" : "opacity-0"
           }`}
         >
-          <Image
-            src={image.src}
-            alt={image.alt}
-            title={image.title}
-            fill
-            sizes="100vw"
-            loader={isSanity ? sanityLoader : undefined}
-            unoptimized={!isSanity}
-            className="object-cover"
-            style={{
-              objectPosition: image.objectPosition || "center center",
-            }}
-            priority={index === 0}
-            quality={80}
-          />
+          {shouldLoad && (
+            <Image
+              src={image.src}
+              alt={image.alt}
+              title={image.title}
+              fill
+              sizes="100vw"
+              loader={isSanity ? sanityLoader : undefined}
+              unoptimized={!isSanity}
+              className="object-cover"
+              style={{
+                objectPosition: image.objectPosition || "center center",
+              }}
+              priority={index === 0}
+              quality={80}
+            />
+          )}
         </div>
         );
       })}
